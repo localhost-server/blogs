@@ -1,4 +1,4 @@
-# Running Google Antigravity Desktop App Headlessly on an Android Tablet with BroCode Linux
+# How to Run Antigravity Desktop App on Android with BroCode Linux
 
 ![Zero tablet-to-PC transfers: run Google Antigravity natively on your Android tablet](./images/hero.jpg)
 
