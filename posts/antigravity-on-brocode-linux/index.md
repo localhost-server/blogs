@@ -41,7 +41,7 @@ Set up the Linux ARM64 Google Antigravity Desktop App inside BroCode Linux under
 1. Download the latest Linux ARM64 Antigravity.tar.gz from https://antigravity.google/download/?os=linux and extract it to ~/apps/antigravity.
 2. Using bro-boost, install via apt (--no-install-recommends): xvfb, tigervnc-standalone-server, openbox, novnc, websockify, dbus-x11, xclip, libgtk-3-0t64, libnss3, libgbm1, libasound2t64, libatk-bridge2.0-0t64, libdrm2, libxkbcommon0, libxshmfence1, libxss1, libxcomposite1, libxdamage1, libxrandr2, libcups2t64, libpango-1.0-0, libcairo2, fonts-dejavu-core, ca-certificates. Verify zero missing libs with ldd.
 3. Fix Android userland integration: create /tmp/.X11-unix (chmod 1777) and symlink /usr/bin/xdg-open -> /usr/local/bin/xdg-open so Electron OAuth opens Android Chrome.
-4. Create ~/apps/log-cap.py (1 MB hard cap on stdout/stderr so logs never fill disk), ~/apps/antigravity-stop.sh, ~/apps/antigravity-novnc.sh (Xtigervnc :1 + openbox + websockify on 127.0.0.1:6080 + live xclip -> bro-clipboard-set bridge), and ~/apps/antigravity-headless.sh (xvfb-run + dbus-run-session + --no-sandbox --no-zygote --disable-gpu --disable-logging --log-level=3 piped through log-cap.py).
+4. Create ~/apps/log-cap.py (50 MB hard cap on stdout/stderr so logs never fill disk), ~/apps/antigravity-stop.sh, ~/apps/antigravity-novnc.sh (Xtigervnc :1 + openbox + websockify on 127.0.0.1:6080 + live xclip -> bro-clipboard-set bridge), and ~/apps/antigravity-headless.sh (xvfb-run + dbus-run-session + --no-sandbox --no-zygote --disable-gpu --disable-logging --log-level=3 piped through log-cap.py).
 5. Launch ~/apps/antigravity-novnc.sh, verify HTTP 200 on http://127.0.0.1:6080/vnc.html, and open http://127.0.0.1:6080/vnc.html?autoconnect=true&resize=scale via bro-open so I can sign in and toggle Settings -> Application -> Enable Remote Control ON.
 6. Once I confirm Remote Control is ON, stop VNC, start ~/apps/antigravity-headless.sh, and verify RemoteControlEnabled: true in ~/.config/Antigravity/logs/language_server.log with flat log sizes.
 ```
@@ -89,7 +89,7 @@ ldd ~/apps/antigravity/antigravity | grep "not found" || echo "ALL_LIBS_FOUND"
 These four small scripts handle every Linux-on-Android gotcha automatically:
 - **`--no-sandbox --disable-gpu`**: required for Electron inside an unprivileged Android Linux container.
 - **`--no-zygote --disable-logging --log-level=3`**: prevents Chromium zygote `ENOSYS` CPU spin loops under PRoot and eliminates noisy stderr spam.
-- **`log-cap.py`**: enforces a strict 1 MB cap on the headless log file so storage can never fill up.
+- **`log-cap.py`**: enforces a strict 50 MB cap on the headless log file so storage can never fill up.
 - **`antigravity-clip-sync`**: mirrors the X11 clipboard (`DISPLAY=:1`) into Android's clipboard via `bro-clipboard-set` so copying an OAuth link inside noVNC pastes straight into Android Chrome.
 
 Create **`~/apps/log-cap.py`**:
@@ -99,7 +99,7 @@ Create **`~/apps/log-cap.py`**:
 import sys
 
 path = sys.argv[1]
-max_bytes = int(sys.argv[2]) if len(sys.argv) > 2 else 1024 * 1024
+max_bytes = int(sys.argv[2]) if len(sys.argv) > 2 else 50 * 1024 * 1024
 
 f = open(path, "wb", buffering=0)
 written = 0
@@ -196,7 +196,7 @@ setsid bash -c '
   xvfb-run -a -s "-screen 0 1280x800x24" \
     dbus-run-session -- "$HOME/apps/antigravity/antigravity" \
     --no-sandbox --no-zygote --disable-gpu --disable-logging --log-level=3 2>&1 \
-  | python3 "$HOME/apps/log-cap.py" "$HOME/apps/logs/antigravity-headless.log" 1048576
+  | python3 "$HOME/apps/log-cap.py" "$HOME/apps/logs/antigravity-headless.log" 52428800
 ' </dev/null >/dev/null 2>&1 &
 
 echo "Headless Antigravity running -> https://antigravity.google.com/remote"
@@ -264,7 +264,7 @@ Measured live via `/proc` on our **Lenovo XT2571-1** (11 GiB RAM) in headless mo
 | `language_server` | ~258 MB | Core agent + Remote Control tunnel |
 | Electron (`antigravity` main + renderers, `--no-zygote`) | ~1.0 GB RSS | ~700–900 MB unique RAM; zero zygote CPU spin |
 | `Xvfb` | **15.6 MB** | Virtual in-memory display |
-| Headless log (`antigravity-headless.log`) | **1.7 KB** | Flat, zero spam, hard-capped at 1 MB |
+| Headless log (`antigravity-headless.log`) | **1.7 KB** | Flat, zero spam, hard-capped at 50 MB |
 
 > **Even lighter tip:** If you only need CLI-level Remote Control without Electron/Xvfb RAM, run `agy --remote-control` directly in BroCode Linux and connect at [antigravity.google.com/remote](https://antigravity.google.com/remote).
 
