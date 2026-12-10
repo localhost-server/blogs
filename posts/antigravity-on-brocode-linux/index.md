@@ -8,6 +8,20 @@ This guide was built and verified end-to-end on a **Lenovo XT2571-1** (Android 1
 
 ---
 
+## Video Walkthrough (End-to-End)
+
+Watch the full end-to-end walkthrough—including live BroCode Linux terminal commands, real Google Antigravity Desktop Settings (`Enable Remote Control`), and the runtime switcher running directly on Android:
+
+<video controls playsinline preload="metadata" poster="./images/hero.jpg">
+  <source src="./video/antigravity-on-brocode-linux-guide.mp4" type="video/mp4" />
+  <track kind="captions" src="./video/subtitles.vtt" srclang="en" label="English" />
+  Your browser does not support HTML5 video. <a href="./video/antigravity-on-brocode-linux-guide.mp4">Download the MP4 video</a>.
+</video>
+
+- **Direct Video Link:** [antigravity-on-brocode-linux-guide.mp4](./video/antigravity-on-brocode-linux-guide.mp4) (`1440p 60fps`, `5m55s`)
+
+---
+
 ## Essential Links & Prerequisites
 
 | Resource | Link | Why You Need It |

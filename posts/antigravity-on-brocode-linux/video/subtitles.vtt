@@ -1,0 +1,310 @@
+WEBVTT
+
+00:00.000 --> 00:03.481
+Stop copying gigabytes of video, audio, or code from your
+
+00:03.481 --> 00:06.106
+Android phone or tablet to a PC just to use
+
+00:06.106 --> 00:09.465
+desktop AI tools. Today, we'll walk through running the
+
+00:09.465 --> 00:13.129
+official Linux ARM64 Google Antigravity Desktop App directly
+
+00:13.129 --> 00:16.732
+inside BroCode Linux on your Android device, with real live
+
+00:16.732 --> 00:20.151
+terminal commands and the actual Antigravity app running
+
+00:20.151 --> 00:23.571
+right on Android, controlled natively from Google Chrome
+
+00:23.571 --> 00:25.464
+with zero file transfers.
+
+00:26.114 --> 00:30.077
+Before you begin, install BroCode Linux on an ARM64 Android
+
+00:30.077 --> 00:33.504
+phone or tablet with at least two gigabytes of free
+
+00:33.504 --> 00:36.930
+storage, six gigabytes or more of RAM, and a Google
+
+00:36.930 --> 00:40.154
+Account. Refer to the blog link in the top right
+
+00:40.154 --> 00:44.118
+for every direct link and copy-paste command: BroCode Linux
+
+00:44.118 --> 00:47.880
+on GitHub, the official Linux ARM64 Antigravity download
+
+00:47.880 --> 00:51.910
+page, the optional agy CLI installer, and the Remote Control
+
+00:51.910 --> 00:55.202
+dashboard at antigravity.google.com/remote.
+
+00:55.752 --> 00:58.796
+The setup works in four simple phases.
+
+00:58.796 --> 01:02.601
+Step one: install the official ARM64 desktop app inside
+
+01:02.601 --> 01:06.545
+BroCode Linux. Step two: launch a temporary noVNC browser
+
+01:06.545 --> 01:10.488
+session once to sign in, with automatic clipboard sync to
+
+01:10.488 --> 01:14.431
+Android. Step three: open Settings inside Antigravity and
+
+01:14.431 --> 01:17.060
+toggle Enable Remote Control on.
+
+01:17.060 --> 01:20.865
+Step four: shut down VNC completely and run Antigravity
+
+01:20.865 --> 01:24.947
+headlessly under Xvfb, controlling it smoothly from Android
+
+01:24.947 --> 01:26.400
+Chrome anytime.
+
+01:26.950 --> 01:29.416
+Want the fastest zero-effort route?
+
+01:29.416 --> 01:32.724
+If you already have the Antigravity CLI, called agy,
+
+01:32.724 --> 01:35.852
+installed inside BroCode Linux, you can let an agent
+
+01:35.852 --> 01:39.220
+configure everything automatically. Just copy the single
+
+01:39.220 --> 01:42.167
+setup prompt from the blog link and paste it into
+
+01:42.167 --> 01:45.776
+agy. It downloads the ARM64 tarball, installs every required
+
+01:45.776 --> 01:49.565
+library with bro-boost, applies both Android userland fixes,
+
+01:49.565 --> 01:52.994
+writes all four helper scripts, and opens noVNC in Chrome
+
+01:52.994 --> 01:55.400
+so all you do is sign in and flip Remote
+
+01:55.400 --> 01:56.422
+Control on.
+
+01:56.972 --> 01:59.619
+Prefer to set it up step by step in your
+
+01:59.619 --> 02:02.927
+BroCode Linux terminal? Let's watch it live.
+
+02:02.927 --> 02:06.633
+In Step one, create a dedicated apps folder and download
+
+02:06.633 --> 02:09.081
+the official Linux ARM64 tarball from
+
+02:09.081 --> 02:12.786
+antigravity.google/download. Skip the Play Store listing
+
+02:12.786 --> 02:15.367
+because it targets Chromebook OS.
+
+02:15.367 --> 02:19.536
+Extract the archive into tilde slash apps slash antigravity,
+
+02:19.536 --> 02:22.844
+and verify the native ARM64 binary is ready.
+
+02:23.394 --> 02:27.754
+Step two: wrap apt-get with bro-boost so Android keeps all
+
+02:27.754 --> 02:32.339
+CPU cores awake without Doze throttling, and install Xvfb,
+
+02:32.339 --> 02:36.248
+TigerVNC, openbox, noVNC, xclip, and the GTK desktop
+
+02:36.248 --> 02:40.909
+libraries. Next, apply two critical one-time Android fixes:
+
+02:40.909 --> 02:45.193
+create slash tmp slash dot X11-unix with 1777 permissions
+
+02:45.193 --> 02:49.703
+for TigerVNC, and symlink slash usr slash bin slash xdg-open
+
+02:49.703 --> 02:54.063
+to BroCode's Android bridge so Google OAuth opens directly
+
+02:54.063 --> 02:58.047
+in Chrome. Then run ldd live to confirm all libraries
+
+02:58.047 --> 02:59.250
+are found.
+
+02:59.800 --> 03:03.468
+Step three: create four helper scripts in tilde slash
+
+03:03.468 --> 03:07.344
+apps—you can copy each one directly from the blog.
+
+03:07.344 --> 03:11.428
+Log-cap dot py enforces a strict fifty-megabyte cap so logs
+
+03:11.428 --> 03:14.335
+can never fill your phone's storage.
+
+03:14.335 --> 03:18.211
+Antigravity-stop cleanly tears down VNC, Xvfb, and stale
+
+03:18.211 --> 03:22.364
+locks. Antigravity-novnc starts your one-time browser GUI on
+
+03:22.364 --> 03:26.378
+port 6080 with live xclip-to-Android clipboard sync.
+
+03:26.378 --> 03:30.254
+And antigravity-headless runs daily mode under Xvfb with
+
+03:30.254 --> 03:33.369
+no-sandbox, no-zygote, and disable-gpu.
+
+03:33.369 --> 03:36.760
+Make all four executable with chmod plus x.
+
+03:37.310 --> 03:40.798
+Step four: launch antigravity-novnc and open localhost port
+
+03:40.798 --> 03:42.926
+6080 in Chrome using bro-open.
+
+03:42.926 --> 03:46.119
+Tap Sign in so Android Chrome handles Google OAuth and
+
+03:46.119 --> 03:49.666
+redirects back automatically. Now watch live inside the real
+
+03:49.666 --> 03:52.977
+Antigravity Desktop app running on Android: move down to
+
+03:52.977 --> 03:56.169
+Settings in the bottom-left corner, click it, open the
+
+03:56.169 --> 03:59.894
+Application section, and toggle Enable Remote Control on.
+
+04:00.444 --> 04:04.027
+Step five: stop VNC and start pure headless mode with
+
+04:04.027 --> 04:07.949
+antigravity-headless dot sh. Watch in the live terminal as
+
+04:07.949 --> 04:11.870
+we grep RemoteControl in language_server dot log: you want
+
+04:11.870 --> 04:15.792
+to see RemoteControlEnabled true and the jetski-webchannel
+
+04:15.792 --> 04:19.375
+proxy URL. Then open antigravity.google.com/remote in
+
+04:19.375 --> 04:23.432
+Android Chrome, pick your device, and tap Chrome's menu, Add
+
+04:23.432 --> 04:26.609
+to Home screen, to run it like a native Android
+
+04:26.609 --> 04:28.908
+app with push notifications.
+
+04:29.458 --> 04:32.949
+Right inside the live Antigravity runtime switcher, you can
+
+04:32.949 --> 04:35.671
+choose between two environments anytime.
+
+04:35.671 --> 04:39.044
+Pick This Computer to run locally inside BroCode Linux on
+
+04:39.044 --> 04:42.594
+your Android device: perfect for editing local sdcard videos
+
+04:42.594 --> 04:45.967
+and audio via bro-setup-storage, local builds, and native
+
+04:45.967 --> 04:49.163
+bro hardware commands, plus bro-wake-lock so jobs keep
+
+04:49.163 --> 04:51.175
+running with the screen off.
+
+04:51.175 --> 04:54.607
+Or switch to Antigravity Remote to run on a Google-managed
+
+04:54.607 --> 04:57.802
+cloud VM for GitHub PRs with zero battery drain.
+
+04:58.352 --> 05:02.194
+Look at the live measurements directly on this Android 16
+
+05:02.194 --> 05:06.035
+tablet: the language server uses around 258 megabytes,
+
+05:06.035 --> 05:09.742
+Electron runs around 700 to 900 megabytes of unique RAM
+
+05:09.742 --> 05:13.853
+with zero zygote CPU spin, Xvfb takes just 15.6 megabytes,
+
+05:13.853 --> 05:17.223
+and the capped log file stays flat and tiny.
+
+05:17.223 --> 05:19.515
+Want an even lighter option?
+
+05:19.515 --> 05:23.424
+Run agy dash-dash remote-control directly in BroCode Linux
+
+05:23.424 --> 05:27.198
+for CLI-level Remote Control without Electron or Xvfb at
+
+05:27.198 --> 05:27.872
+all.
+
+05:28.422 --> 05:31.391
+That's the complete end-to-end workflow.
+
+05:31.391 --> 05:35.006
+Run bro-setup-storage once to link Android's sdcard into
+
+05:35.006 --> 05:39.009
+tilde slash storage, open your Antigravity home-screen app,
+
+05:39.009 --> 05:42.559
+select This Computer, and let your AI agent edit videos
+
+05:42.559 --> 05:45.981
+with ffmpeg, transcribe audio, write code, or publish
+
+05:45.981 --> 05:48.756
+posts—entirely on your mobile device.
+
+05:48.756 --> 05:52.501
+Refer to the full blog guide at localhost-server.github.io
+
+05:52.501 --> 05:55.470
+for every copy-paste command and script!
