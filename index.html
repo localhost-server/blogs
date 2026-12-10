@@ -11,7 +11,7 @@
     main { max-width: 860px; margin: 0 auto; padding: 32px 18px 64px; }
     h1 { margin: 0 0 8px; font-size: 1.9rem; }
     p.sub { color: var(--muted); margin: 0 0 28px; }
-    .card { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color .15s; }
+    .card { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color .15s; margin-bottom: 22px; }
     .card:hover { border-color: var(--accent); }
     .card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
     .card-body { padding: 18px; }
@@ -23,6 +23,13 @@
   <main>
     <h1>On-Device Linux &amp; AI Blog</h1>
     <p class="sub">Hands-on guides built and verified natively on Android with BroCode Linux.</p>
+    <a class="card" href="./posts/othello-reversi-ai/">
+      <img src="./posts/othello-reversi-ai/images/hero.jpg" alt="Othello Reversi AI built on Android with Rust and Flutter" />
+      <div class="card-body">
+        <h2>Building a Grandmaster-Class Othello Reversi AI App — Entirely on an Android Smartphone</h2>
+        <p>How we engineered Unbeatable v2 (18-ply MPC+PVS, 20-empty exact / 24-WLD, 83% win rate across 500 games), 4,900 verified endgame puzzles, a Red AI Assistant, and a 7.9 MB ARM64 Release APK natively on Android.</p>
+      </div>
+    </a>
     <a class="card" href="./posts/antigravity-on-brocode-linux/">
       <img src="./posts/antigravity-on-brocode-linux/images/hero.jpg" alt="Google Antigravity on Android Tablet" />
       <div class="card-body">
