@@ -2,10 +2,10 @@
 
 ![Othello Reversi AI built natively on Android with Rust and Flutter](./images/hero.jpg)
 
-> **How we engineered a 9.0 MB ad-free Flutter + pure-Rust neural bitboard Android app, evolved from `Unbeatable v2` to our 2-million-weight 12-stage Edax neural engine (`Omni`) with 6-Core Lock-Free Lazy SMP, ran 2,500+ automated tournament games, and generated 4,900 mathematically verified endgame puzzles—all compiled natively on a OnePlus 13 with BroCode Linux.**
+> **How we engineered a 9.6 MB ad-free Flutter + pure-Rust neural bitboard Android app, evolved from `Unbeatable v2` to our 2-million-weight 12-stage Edax neural engine (`Omni`) with 6-Core Lock-Free Lazy SMP, ran 2,500+ automated tournament games, and generated 4,900 mathematically verified endgame puzzles—all compiled natively on a OnePlus 13 with BroCode Linux.**
 
 - **Source Code:** [github.com/localhost-server/othello-reversi-ai](https://github.com/localhost-server/othello-reversi-ai)
-- **Download Android APK (`v1.1.0`, 9.0 MB, ARM64 — includes Omni Lv.7 & Omni Red Assistant):** [Othello-Reversi-AI-v1.1.0-arm64.apk](https://github.com/localhost-server/othello-reversi-ai/releases/download/v1.1.0/Othello-Reversi-AI-v1.1.0-arm64.apk)
+- **Download Android APK (`v1.0.0`, 9.6 MB, ARM64 — includes Omni Lv.7, Omni Red Assistant & Futuristic AI Theme):** [Othello-Reversi-AI-v1.0.0-arm64.apk](https://github.com/localhost-server/othello-reversi-ai/releases/download/v1.0.0/Othello-Reversi-AI-v1.0.0-arm64.apk)
 
 ---
 
@@ -108,7 +108,7 @@ Every change to `Omni` was driven by automated multi-core Rust benchmarks (`rust
 | **Gen-2 Clean** | Removed all post-opening random moves + TD-Leaf labels | `10.28` |
 | **12-Stage 8-Pat** | 12 fine 4-ply stages, 6,000 clean games | `10.13` |
 | **12-Stage 11-Pat** | Added `Corner 2×5`, `Diag 5`, `Diag 4` (2.0M weights) | `9.70` |
-| **`v1.1.0` Edax Anti-Sym** | **3,600 elite Exact-16 games (`179,994` positions) + 4-way mirror/color anti-symmetry (`w[swap01(f)] = -w[f]`) + cross-stage smoothing (18 epochs, `RMSE 11.18`, 0% overfitting)** | **`8.57`** |
+| **Edax Anti-Sym (Shipped)** | **3,600 elite Exact-16 games (`179,994` positions) + 4-way mirror/color anti-symmetry (`w[swap01(f)] = -w[f]`) + cross-stage smoothing (18 epochs, `RMSE 11.18`, 0% overfitting)** | **`8.57`** |
 
 ### Three Root Causes Uncovered by Game-by-Game Debugging
 1. **Tight MPC Margin (`380 cp`) Caused 3 Shock Club Losses (`97W–3L`):** Early Omni pruned winning sacrifices because `3.8` discs was tighter than neural eval noise. Widening Omni's MPC margin to `900 + (depth - 7) * 100` (`min_depth = 7`) immediately jumped Club to **`200W – 0L – 0D` (`100.0%`, `+34.68` avg)**!
@@ -129,7 +129,7 @@ Benchmarking also caught four plausible ideas that actually *hurt* real match st
 ### 500-Game Championship (`Unbeatable v2` vs `Omni` `10.13`-MAE 12-Stage, 1 core/game)
 Every opponent was played across **100 games** (`50 balanced 6-ply XOT openings × 2 color swaps`):
 
-| Opponent | **Unbeatable v2** (`v1.0.0`) | **Omni** (`10.13`-MAE 12-Stage) | Improvement |
+| Opponent | **Unbeatable v2** (Baseline) | **Omni** (`10.13`-MAE 12-Stage) | Improvement |
 | :--- | :--- | :--- | :--- |
 | **Club (Lv.1)** | 97W – 2L – 1D (97.5%, `+33.50`) | **100W – 0L – 0D** (**100.0%**, `+38.48`) | **+2.5%** (0 losses) |
 | **Advanced (Lv.2)** | 84W – 12L – 4D (86.0%, `+22.38`) | **100W – 0L – 0D** (**100.0%**, `+28.00`) | **+14.0%** (0 losses) |
@@ -153,7 +153,7 @@ When replaying the exact single-core losses with the **6-Core Lock-Free Lazy SMP
 - `4/4` single-core Master losses (`#4, #5, #13, #38`) flipped to **`3W – 0L – 1D`** (`+18, +24, 0, +36`) with `424M–473M nodes/game`, `avg_d = 14.20–14.87`, and `0` timeouts.
 - All `3/3` single-core losses from the 300-game 11-pattern suite (`Adv #13`, `Master #22`, `Master #24`) flipped to **`3W – 0L`** (`+34, +22, +2`).
 
-> **Transparency on `v1.1.0`:** The 500-game (`95.4%`) and 300-game (`98.8%`) full suites above were run on our `10.13`-MAE and `9.70`-MAE milestones. The `v1.1.0` APK integrates the newly trained **`8.57`-MAE (`11.18`-RMSE)** Edax anti-symmetric Exact-16 weights along with fast mobility ordering and safe LMR (verified with 6/6 Rust unit tests and 9/9 Flutter integration tests); we'll benchmark and push `Omni` even further in future iterations.
+> **Transparency on Shipped Weights:** The 500-game (`95.4%`) and 300-game (`98.8%`) full suites above were run on our `10.13`-MAE and `9.70`-MAE milestones. The `v1.0.0` APK integrates the newly trained **`8.57`-MAE (`11.18`-RMSE)** Edax anti-symmetric Exact-16 weights along with fast mobility ordering and safe LMR (verified with 6/6 Rust unit tests and 9/9 Flutter integration tests); we'll benchmark and push `Omni` even further in future iterations.
 
 ---
 
@@ -176,7 +176,7 @@ Our Rust puzzle generator (`rust_engine/src/bin/gen_puzzles.rs`) produces **14 t
 
 ---
 
-## 8. Cracking the On-Device ARM64 Release APK Pipeline (`258 MB` → `9.0 MB`)
+## 8. Cracking the On-Device ARM64 Release APK Pipeline (`258 MB` → `9.6 MB`)
 
 Building a Flutter Android Release APK natively on an ARM64 phone hits three major hurdles—here is how we overcame all three:
 
@@ -184,10 +184,10 @@ Building a Flutter Android Release APK natively on an ARM64 phone hits three maj
 2. **Android AOT `gen_snapshot`:**
    - Flutter's `android-arm64-release/linux-x64/gen_snapshot` segfaulted inside `qemu-x86_64` (`MAPERR`), while substituting host `linux-arm64/gen_snapshot` generated an incompatible uncompressed-pointers snapshot that froze at splash.
    - **Fix:** Installed **`box64`** and wrapped `gen_snapshot.x64` (`BOX64_NOBANNER=1 exec box64 ...`), emitting an exact `product ... android compressed-pointers` ARM64 AOT snapshot.
-3. **96.5% Size Reduction (`258 MB` Debug → `9.0 MB` Release, with 2M Neural Weights):**
+3. **96.3% Size Reduction (`258 MB` Debug → `9.6 MB` Release, with 2M Neural Weights & Futuristic AI Icon):**
    - Symlinked NDK `llvm-strip` / `llvm-objcopy` to native ARM64 `llvm-strip-18` / `llvm-objcopy-18` (shrinking `libflutter.so` from `169.8 MB` to `11.3 MB` raw / `5.4 MB` compressed).
    - Enabled R8 (`isMinifyEnabled = true`, `isShrinkResources = true`), `--obfuscate --split-debug-info`, and `--tree-shake-icons` (99.7% icon font shrink).
-   - Embedding **2,007,252 `i16` neural pattern weights** (`4.01 MB` raw) added only **1.1 MB** to the final APK (`7.9 MB` in `v1.0.0` → **`9.0 MB`** in `v1.1.0`)!
+   - Embedding **2,007,252 `i16` neural pattern weights** (`4.01 MB` raw) plus high-density Android Adaptive Icons kept the final `v1.0.0` APK at just **`9.6 MB`**!
 
 ```bash
 # Exact on-device ARM64 Release APK build command
@@ -200,10 +200,11 @@ ANDROID_HOME=~/android-sdk ANDROID_SDK_ROOT=~/android-sdk \
 
 ---
 
-## 9. Real-Time Red Omni AI Assistant & Edge-to-Edge Polish (`v1.1.0`)
+## 9. Real-Time Red Omni AI Assistant & Futuristic Obsidian AI Polish
 
 Every UI detail was iterated live on-device:
-- **Red Omni AI Assistant Throughout:** In `v1.1.0`, **Omni** replaces `Unbeatable v2` as the engine behind the toggleable Red **Assistant** (highlighting Omni's recommended move in bright **red** while all other legal squares stay **white**) and powers Practice Mode's Interactive Lessons & Endgame Puzzle AI replies.
+- **Red Omni AI Assistant Throughout:** **Omni** replaces `Unbeatable v2` as the engine behind the toggleable Red **Assistant** (highlighting Omni's recommended move in bright **red** while all other legal squares stay glowing silver-cyan) and powers Practice Mode's Interactive Lessons & Endgame Puzzle AI replies.
+- **Futuristic Obsidian AI Theme & Adaptive Icon:** Unified dark obsidian midnight-emerald board with subtle cyan & gold neural circuit seams, crimson-core obsidian black discs, cyan-rimmed metallic white discs, and a matching full-bleed Android Adaptive Icon.
 - **All 7 AI Levels Playable:** Challenge **Omni (Lv.7, default)** or step back to **Unbeatable v2 (Lv.6)** and **Unbeatable v1 (Lv.5)** anytime.
 - **Edge-to-Edge Board & Portrait Lock:** Full-width 8×8 grid with compact `A–H` / `1–8` labels touching the borders, zero wasted cell gaps, and strict `portraitUp` lock.
 - **Pacing & Butterfly-Effect Practice:** `0.75s` AI turn pacing in `vs Rust AI`, `1.0s` centered `PASS` banner, and in Practice Mode: `1.0s` AI reply pacing, **Undo**, **Retry**, **Next Puzzle** auto-advance, and persistent **Live Butterfly Score Numbers (💡)**.
@@ -214,4 +215,4 @@ Every UI detail was iterated live on-device:
 
 ## Links
 - **GitHub Repository:** [https://github.com/localhost-server/othello-reversi-ai](https://github.com/localhost-server/othello-reversi-ai)
-- **Release APK (`v1.1.0`, 9.0 MB ARM64):** [Download APK](https://github.com/localhost-server/othello-reversi-ai/releases/download/v1.1.0/Othello-Reversi-AI-v1.1.0-arm64.apk)
+- **Release APK (`v1.0.0`, 9.6 MB ARM64):** [Download APK](https://github.com/localhost-server/othello-reversi-ai/releases/download/v1.0.0/Othello-Reversi-AI-v1.0.0-arm64.apk)
